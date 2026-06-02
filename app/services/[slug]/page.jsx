@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
+import WebDesignDevelopmentPage from "@/components/WebDesignDevelopmentPage";
 import { allServices, getRelatedServices, getServiceBySlug, serviceVerticals } from "@/lib/services";
 
 export function generateStaticParams() {
@@ -29,6 +30,10 @@ export default async function ServiceDetailPage({ params }) {
   const service = getServiceBySlug(slug);
 
   if (!service) notFound();
+
+  if (service.slug === "web-design-development") {
+    return <WebDesignDevelopmentPage service={service} />;
+  }
 
   const related = getRelatedServices(service);
   const vertical = serviceVerticals.find((item) => item.key === service.verticalKey);

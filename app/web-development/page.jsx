@@ -1,4 +1,5 @@
-import LegacyPage from "@/components/LegacyPage";
+import WebDesignDevelopmentPage from "@/components/WebDesignDevelopmentPage";
+import { getServiceBySlug } from "@/lib/services";
 import { pageContent } from "@/lib/page-content";
 
 export const metadata = {
@@ -7,10 +8,7 @@ export const metadata = {
 };
 
 export default function WebDevelopmentPage() {
-  return (
-    <LegacyPage
-      html={pageContent.webDevelopment.html}
-      slug={pageContent.webDevelopment.slug}
-    />
-  );
+  const service = getServiceBySlug("web-design-development");
+
+  return <WebDesignDevelopmentPage service={service} />;
 }
